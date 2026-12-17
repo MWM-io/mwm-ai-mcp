@@ -7,6 +7,11 @@
   install `mwm-ai@mwm` and use the same thirteen skills.
 - Remove the inline icon path from the plugin README. Check the files in the
   Claude submission folder and keep the existing ZIP layouts for OpenAI.
+- Declare the OAuth authorization, token, and dynamic client registration
+  URLs in the OpenAI submission and Codex configuration.
+- Preserve the production OAuth server, resource, default scope and disabled
+  OpenID Connect setting when updating the OpenAI plugin.
+- Limit the OpenAI manifest to 25 keywords and check the limit before packaging.
 
 ## 0.34.0 — 2026-12-17
 

@@ -11,9 +11,18 @@
 				"com.openai": {
 					"auth": {
 						"type": "oauth",
+						"authorizationServerBase": "https://prod.account.mwm-publishing-platform.mwmwebapis.com",
+						"resource": "https://mcp.mwm.ai/mcp",
+						"oidcEnabled": false,
+						"authorizationUrl": "https://prod.account.mwm-publishing-platform.mwmwebapis.com/oauth/authorize",
+						"tokenUrl": "https://prod.account.mwm-publishing-platform.mwmwebapis.com/oauth/token",
+						"registrationUrl": "https://prod.account.mwm-publishing-platform.mwmwebapis.com/oauth/register",
 						"client": {
 							"mode": "dcr"
 						},
+						"defaultScopes": [
+							"mcp:access"
+						],
 						"baseScopes": [
 							"mcp:access",
 							"offline_access"

@@ -16,13 +16,21 @@ CLAUDE = CODEX / "mwm-ai"
 CLAUDE_FILES = (".claude-plugin/plugin.json", ".claude-plugin/icon.png", ".mcp.json")
 SHARED_MANIFEST_FIELDS = (
     "name", "version", "description", "author", "homepage", "repository",
-    "license", "keywords", "skills",
+    "license", "skills",
 )
+OPENAI_KEYWORD_LIMIT = 25
 # The one header a package may carry: the plugin version, non-secret, read by
 # the server for telemetry and the alias window. Each host has its own config:
 # `headers` is Claude Code's key, `http_headers` Codex's. Neither changes the URL, so the OAuth resource
 # (RFC 9728 audience) stays https://mcp.mwm.ai/mcp.
 VERSION_HEADER = "X-MWM-Plugin-Version"
+OAUTH_ISSUER = "https://prod.account.mwm-publishing-platform.mwmwebapis.com"
+OAUTH_ENDPOINTS = {
+    "authorizationServerBase": OAUTH_ISSUER,
+    "authorizationUrl": f"{OAUTH_ISSUER}/oauth/authorize",
+    "tokenUrl": f"{OAUTH_ISSUER}/oauth/token",
+    "registrationUrl": f"{OAUTH_ISSUER}/oauth/register",
+}
 
 
 def read_json(path):
@@ -82,6 +90,11 @@ def validate():
     for field in SHARED_MANIFEST_FIELDS:
         if manifest.get(field) != claude.get(field):
             raise ValueError(f"Codex and Claude manifests differ on {field}")
+    keywords = manifest["keywords"]
+    if not isinstance(keywords, list) or not all(isinstance(k, str) and k.strip() for k in keywords):
+        raise ValueError("OpenAI keywords must be a list of non-empty strings")
+    if len(keywords) > OPENAI_KEYWORD_LIMIT:
+        raise ValueError(f"OpenAI accepts at most {OPENAI_KEYWORD_LIMIT} keywords")
     if (CLAUDE / "LICENSE").read_bytes() != (REPO / "LICENSE").read_bytes():
         raise ValueError("Package and repository licenses differ")
     if manifest["mcpServers"] != "./.mcp.codex.json" or claude["mcpServers"] != "./.mcp.json":
@@ -105,6 +118,16 @@ def validate():
         auth = server["extensions"]["com.openai"]["auth"]
         if auth["type"] != "oauth" or auth["client"] != {"mode": "dcr"}:
             raise ValueError(f"Expected public OAuth client registration for {name}")
+        # OpenAI requires explicit endpoints even when OAuth discovery is available.
+        for field, endpoint in OAUTH_ENDPOINTS.items():
+            if auth.get(field) != endpoint:
+                raise ValueError(f"{name}: {field} must match the production OAuth endpoint")
+        if auth.get("resource") != server["url"]:
+            raise ValueError(f"{name}: resource must match the MCP server URL")
+        if auth.get("defaultScopes") != ["mcp:access"]:
+            raise ValueError(f"{name}: expected mcp:access as the default OAuth scope")
+        if auth.get("oidcEnabled") is not False:
+            raise ValueError(f"{name}: oidcEnabled must be explicitly false")
         check_headers(name, server, manifest["version"], allowed={"http_headers"})
         check_headers(name, remote, manifest["version"], allowed={"headers"})
         expected_header = {VERSION_HEADER: manifest["version"]}

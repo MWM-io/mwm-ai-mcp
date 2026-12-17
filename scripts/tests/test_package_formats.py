@@ -18,7 +18,18 @@ def load_script(name):
 
 BUILDER = load_script("build-plugin-zip")
 CLAUDE = load_script("check-claude-package")
-EXPECTED_AUTH = {"type": "oauth", "client": {"mode": "dcr"}, "baseScopes": ["mcp:access", "offline_access"]}
+EXPECTED_AUTH = {
+    "type": "oauth",
+    "authorizationServerBase": "https://prod.account.mwm-publishing-platform.mwmwebapis.com",
+    "resource": "https://mcp.mwm.ai/mcp",
+    "oidcEnabled": False,
+    "authorizationUrl": "https://prod.account.mwm-publishing-platform.mwmwebapis.com/oauth/authorize",
+    "tokenUrl": "https://prod.account.mwm-publishing-platform.mwmwebapis.com/oauth/token",
+    "registrationUrl": "https://prod.account.mwm-publishing-platform.mwmwebapis.com/oauth/register",
+    "client": {"mode": "dcr"},
+    "defaultScopes": ["mcp:access"],
+    "baseScopes": ["mcp:access", "offline_access"],
+}
 
 
 class ClaudeDirectoryTests(unittest.TestCase):
@@ -152,6 +163,8 @@ class DistributionFormatTests(unittest.TestCase):
     def test_submission_zip_preserves_portable_oauth_and_openai_metadata(self):
         payload = BUILDER.package_payload(self.manifest, "submission")
         manifest = json.loads(payload["plugin.json"])
+        self.assertEqual(manifest["keywords"], self.manifest["keywords"])
+        self.assertLessEqual(len(manifest["keywords"]), 25)
         config = json.loads(payload["mcp.json"])
         server = config["mcpServers"]["mwm-ai"]
         self.assertEqual(server["type"], "streamable-http")
