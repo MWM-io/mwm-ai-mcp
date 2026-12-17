@@ -1,7 +1,7 @@
 {
 	"name": "mwm-ai",
-	"version": "0.32.4",
-	"description": "Tools for mobile app developers and publishers: research competitors and ASO keywords, generate icons and store screenshots, prepare and update store listings, manage App Store events and custom product pages, analyze App Store reviews, and prepare Android releases and app landing pages.",
+	"version": "0.34.0",
+	"description": "Tools for mobile app developers and publishers: research competitors and ASO keywords, prepare icons and store screenshots, prepare and update store listings, manage App Store events and custom product pages, analyze App Store reviews, and prepare Android releases and app landing pages.",
 	"author": {
 		"name": "MWM",
 		"email": "support@mwm.ai",
@@ -47,7 +47,7 @@
 	"interface": {
 		"displayName": "MWM AI",
 		"shortDescription": "Mobile market & store tools",
-		"longDescription": "MWM AI gives mobile app developers and publishers tools to research and prepare their apps for the App Store and Google Play.\n\nResearch competitors, chart history, review themes, observed Meta ads, and ASO keyword opportunities using MWM market data. Generate and refine app icons, screenshots, and listing text, then check text against the rules covered by MWM's store text review.\n\nWith connected store accounts and the required permissions, read and update your own listings, create and submit App Store in-app events and custom product pages for review, analyze App Store ratings and reviews, draft developer replies for approval and post them where you may publish. Prepare an App Store version and submit it to App Review, add an uploaded build to TestFlight, and release an approved version. Inspect build and release status, and upload an existing signed Android build to a Google Play track. Prepare Google Play custom listings and promotional content as drafts for manual entry in Play Console. Assemble app privacy policies and terms from MWM's clause library, and create and publish app landing pages. Answer how the App Store and Google Play work today from MWM's knowledge base, with each fact's source and the date MWM checked it.\n\nAn MWM account is required. Store account access is required for operations on your own apps. Creative generation may consume MWM credits. Market results depend on data coverage and freshness; keyword scores are estimates. Text checks and generated assets do not guarantee store approval, rankings, downloads, or revenue. Assembled legal documents are not legal advice or validation of your app's compliance. The plugin does not build, sign or upload iOS binaries. External writes and submissions follow your instructions, your assistant settings and the relevant review or confirmation steps.",
+		"longDescription": "MWM AI gives mobile app developers and publishers tools to research and prepare their apps for the App Store and Google Play.\n\nResearch competitors, chart history, review themes, observed Meta ads, and ASO keyword opportunities using MWM market data. Prepare app icons and screenshots for you to generate in MWM Console, and write listing text, then check text against the rules covered by MWM's store text review. Every visual MWM makes is kept in the app's Studio in MWM Console, where you look at it and use it into your Store page; the assistant gets references to it, never the files.\n\nWith connected store accounts and the required permissions, read and update your own listings, create and submit App Store in-app events and custom product pages for review, analyze App Store ratings and reviews, draft developer replies for approval and post them where you may publish. Prepare an App Store version and submit it to App Review, add an uploaded build to TestFlight, and release an approved version. Inspect build and release status, and upload an existing signed Android build to a Google Play track. Prepare Google Play custom listings and promotional content as drafts for manual entry in Play Console. Assemble app privacy policies and terms from MWM's clause library, and create and publish app landing pages. Answer how the App Store and Google Play work today from MWM's knowledge base, with each fact's source and the date MWM checked it.\n\nAn MWM account is required. Store account access is required for operations on your own apps. Visuals you generate in MWM Console may consume MWM credits. Market results depend on data coverage and freshness; keyword scores are estimates. Text checks and generated assets do not guarantee store approval, rankings, downloads, or revenue. Assembled legal documents are not legal advice or validation of your app's compliance. The plugin does not build, sign or upload iOS binaries. External writes and submissions follow your instructions, your assistant settings and the relevant review or confirmation steps.",
 		"developerName": "MWM",
 		"category": "Developer Tools",
 		"capabilities": [
@@ -80,10 +80,10 @@
 							"expected_behavior": "Return a relevant competitor set with store identities and links. Analyze keywords for the returned iOS apps in France, with relative demand, available difficulty and per-app ranking evidence. Preserve metric ranges, reported dates and coverage limits. Do not claim exhaustive market coverage or guaranteed growth."
 						},
 						{
-							"description": "P2 - Generate two icon proposals for a fictional app, then refine one through a user follow-up.",
-							"prompt": "Generate two app icon proposals for Tempo Garden, a fictional metronome for beginner musicians. Use orange and dark navy, a simple musical motif, no text and no existing brand logo. Then refine the first proposal by making the background dark navy while keeping its motif.",
-							"tools_triggered": "generate_app_icons, retouch_app_icon",
-							"expected_behavior": "Generate two proposals from the supplied brief and colors, display the proposals or usable hosted image links, then refine the first returned image using its actual URL. Show the edited result. Do not claim it was uploaded to either store, or promise download or conversion results. Requires generation access and sufficient credits."
+							"description": "P2 - Prepare two icon proposals for the demonstration app and a change to its current icon, for the user to generate in MWM Console.",
+							"prompt": "Prepare two app icon proposals for the demonstration iOS app in my MWM review portfolio. Use orange and dark navy, a simple motif from what the app does, no text and no existing brand logo. Then prepare a change to its current icon: a dark navy background, keeping its motif.",
+							"tools_triggered": "prepare_app_icons, prepare_app_icon_retouch",
+							"expected_behavior": "Resolve the demonstration app, prepare two proposals for it from the supplied brief and colors, then prepare the change from its current icon. Say both are ready in the app's Studio in MWM Console, with its link, and that the user makes them there with Generate: nothing is generated or billed by these calls, and no image, file or image link comes back. Do not describe images as made, claim anything was uploaded to either store, or promise download or conversion results."
 						},
 						{
 							"description": "P3 - Prepare and review store text for a fictional app without writing to a store.",
@@ -124,7 +124,7 @@
 				}
 			},
 			"publication": {
-				"release_notes": "Version 0.32.4 separates the native Claude MCP configuration from Codex settings to satisfy the Claude directory allowlists. Codex retains its version header, long-running tool timeout, interface, onboarding and review metadata. The OpenAI submission ZIP still includes a portable root plugin.json and mcp.json with explicit OAuth, dynamic registration and refresh scopes. Skills and the production MCP endpoint are unchanged."
+				"release_notes": "Version 0.34 has the assistant prepare visuals and the person make them: an icon, screenshot, header, event or Google Play tool keeps its brief in the app's Studio in MWM Console (Store Growth › Studio), generating and billing nothing, and the person makes it there with Generate. No tool returns a generated image, file or image link; once a visual is made, the assistant works from its Studio reference to retouch, translate or use it. Looping header videos are made in the Studio too. The skills and commands say what is ready to generate and where. The connection, sign-in and production MCP endpoint are unchanged."
 			},
 			"onboardingSkill": "./skills/setup/SKILL.md"
 		}

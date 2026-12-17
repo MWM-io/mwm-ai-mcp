@@ -26,7 +26,7 @@ Each page answers what its visitor came for in its first screen and first headli
 - Start each page in the app's primary language and add languages once it works.
 - Give the person the campaign link of each page they will use in an ad.
 - Write a landing page natively in each language, from the store description.
-- Show every page of a batch, not only the last one.
+- Point the person to every page of a batch in the app's Studio in MWM Console, not only the last one: they generate each page's visuals there.
 
 ## Don't
 

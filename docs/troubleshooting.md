@@ -82,11 +82,12 @@ Use the artifact for your host from
 The GitHub source ZIP has a repository wrapper and is not an installable plugin
 ZIP. After successful upload, complete the separate MWM authorization.
 
-## Generation times out or a panel does not render
+## A visual does not appear, or a panel does not render
 
-Some creative operations take longer than a chat response. Inspect the result
-or task status before repeating a paid operation. An interrupted client does
-not prove that the service did no work. Interactive panels and rich previews
+Your assistant prepares icons, screenshots, and other visuals; it does not
+generate them or show them in the chat. Open the app's Studio in
+[MWM Console](https://console.mwm.ai) (Store Growth › Studio) and select
+**Generate**. If a generation fails, its brief stays there, ready to try again. Interactive panels and rich previews
 depend on the host; use text or returned result links where supported.
 
 ## Updates do not appear

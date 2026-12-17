@@ -24,8 +24,8 @@ Give your assistant the intended outcome and say when you want drafts only.
 ## Create visuals in the app's style
 
 > Read my app's brand guide and prepare an icon direction and a five-screen
-> screenshot storyboard. Show the brief and any expected generation cost before
-> generating the assets.
+> screenshot storyboard. Tell me how many images each one makes and give me the
+> Studio link, so I can generate them in MWM Console.
 
 ## Create an audience-specific page
 

@@ -14,7 +14,7 @@
 
 MWM AI connects your assistant to mobile market research, App Store and Google
 Play workflows, creative tools, and your connected app data. Ask for the result
-you want: compare competitors, improve a listing, create screenshots, understand
+you want: compare competitors, improve a listing, prepare screenshots, understand
 reviews, or prepare your next release.
 
 This repository distributes the **MWM AI plugin**, its workflow skills, and
@@ -35,7 +35,8 @@ An MWM account is required for account-backed features. Connect App Store
 Connect or Google Play in [MWM Console](https://console.mwm.ai) when you want to
 work on your own apps. You can start with market research without connecting
 your store accounts. Your assistant subscription and MWM usage are separate;
-creative generation and other paid operations may consume MWM credits.
+visuals you generate in MWM Console and other paid operations may consume MWM
+credits.
 
 | Assistant | Installation | What you get |
 | --- | --- | --- |

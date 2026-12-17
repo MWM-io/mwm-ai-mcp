@@ -18,13 +18,13 @@ The person gets an image that someone who knows the app recognizes at once: same
 - **Look, not list.** Read the guide and open its identity and preferred finish images. A file name, a link or a description is not a look.
 - **A brief of constraints.** Write it from the guide's keep, may change and avoid, and from its recipe for this kind of visual, turned into concrete terms: outline weight, face or product shapes, material and shading, colour treatment, density of detail. "Match the brand" or "premium" alone is no brief.
 - **Name the app.** The generators apply its guide only when they know which app it is.
-- **Judge against the references.** Look at the result beside them at the size it is shown; compare identity, line, shading, density and silhouette. An attractive image that changes the drawing language is a miss.
+- **Judge against the references.** Once generated, the person compares it with them in the Studio at display size; ask about identity, line, shading, density, silhouette. An attractive image that changes the drawing language is a miss.
 - **Correct, don't reroll.** Name the specific drift and correct that, at most twice; past that, report what still differs.
 - **Different, not decorated.** A new campaign changes through scene, action, framing and subject, not a tiny seasonal prop or a colour shift.
 
 ## Do
 
-- Say which references and which preferred finish guided the result.
+- Say which references and finish guide the brief.
 - When the guide has no references, or none fit this visual, say what is missing and ask for it.
 - Keep prices, claims and words that must stay editable out of the image when the guide says so.
 - Label a direction for an app without a guide as a proposal until the person chooses it.
@@ -42,7 +42,7 @@ The person gets an image that someone who knows the app recognizes at once: same
 - A seasonal finish marked preferred leaks its theme into an evergreen visual: inherit its drawing, not its season.
 - Newest is not preferred, and kept is not approved.
 - Drift hides at full size; at the store's size a thinner line or a changed face shows.
-- A generator's own check against the references does not replace yours.
+- A generator's own check does not replace the person's look.
 
 ## Store facts
 

@@ -4,7 +4,7 @@
 			"type": "http",
 			"url": "https://mcp.mwm.ai/mcp",
 			"http_headers": {
-				"X-MWM-Plugin-Version": "0.32.4"
+				"X-MWM-Plugin-Version": "0.34.0"
 			},
 			"tool_timeout_sec": 900,
 			"extensions": {

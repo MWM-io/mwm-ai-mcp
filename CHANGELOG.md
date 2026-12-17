@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.34.0 — 2026-12-17
+
+- The assistant prepares visuals and you make them: icon, screenshot, App Store
+  header, event, and Google Play tools keep their brief in the app's Studio in
+  MWM Console, where you select Generate. Preparing generates and bills nothing.
+- Generated images, files, and image links are no longer returned in the chat;
+  the assistant works from a visual's Studio reference once it is made.
+- Update the skills, the two visual commands, the documentation, and the OpenAI
+  review case to say what is ready to generate and where.
+
 ## 0.32.4 — 2026-11-17
 
 - Separate Claude's native `.mcp.json` from Codex's explicitly referenced

@@ -26,7 +26,8 @@ A moment with a clear theme: what happens, for whom, and what they get. "Winter 
 - Write an offer's tagline so it says what is discounted and by how much.
 - Say the dates in the person's time zone and in UTC.
 - Use the same theme and look on both stores when the moment runs on both.
-- Keep the person's studio edits with every iteration.
+- Keep the person's edits to the texts and dates with every iteration.
+- Say the artwork is ready to generate in the app's Studio in MWM Console; once the person made it, retouch or attach it by its reference.
 - Build each iteration on the last draft.
 
 ## Don't
@@ -35,7 +36,7 @@ A moment with a clear theme: what happens, for whom, and what they get. "Winter 
 - Don't make artwork per language unless one needs it, such as text on the card or a local visual.
 - Don't schedule a moment without checking the review time in the knowledge base.
 - Don't start from scratch at each iteration.
-- Don't create again an event the studio already created; read its result.
+- Don't create again an event already created; read it.
 
 ## Pitfalls
 

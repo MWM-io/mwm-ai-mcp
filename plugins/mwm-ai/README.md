@@ -101,7 +101,7 @@ need a `package.json` or an executable install step.
 ## Access, usage, and support
 
 Your MWM role, assistant settings, connected accounts, and available service
-features determine what you can do. Creative generation may use MWM credits.
+features determine what you can do. Preparing a visual is free; visuals you generate in MWM Console may use MWM credits.
 Client support determines whether interactive panels and rich media render.
 
 [Support](mailto:support@mwm.ai) ·

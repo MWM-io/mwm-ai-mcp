@@ -11,7 +11,7 @@ this page groups the workflows rather than fixing a tool count.
 | --- | --- |
 | Market research | Discover competitors, compare keywords and charts, inspect review themes, observed ads, paywalls, and onboardings |
 | Store copy | Draft and localize names, subtitles, keywords, descriptions, promotional text, and release notes; review listing text |
-| Store visuals | Create and refine icons, screenshot concepts, screenshots, variants, and localized assets |
+| Store visuals | Prepare icons, screenshots, variants, App Store headers, and localized assets; you generate them in MWM Console |
 | Brand | Read and maintain an app's brand guide and visual references |
 | Acquisition pages | Prepare App Store custom product pages, Google Play custom listing drafts, and app landing pages |
 | Privacy and legal | Prepare policies and terms from MWM's clause library; help with Data safety, App Privacy, account deletion, and trader information |
@@ -37,6 +37,11 @@ this page groups the workflows rather than fixing a tool count.
   keyword and opportunity metrics are estimates.
 - **Legal and store review:** generated content and assembled documents do not
   guarantee legal compliance or acceptance by Apple or Google.
+- **Visuals:** your assistant prepares the brief and nothing is generated or
+  billed. Open the app's Studio in [MWM Console](https://console.mwm.ai)
+  (Store Growth › Studio), read the brief and the number of images, and select
+  **Generate**. Once a visual is made, your assistant can prepare a retouch or a
+  translation of it, or use it in a listing. Images are not returned in the chat.
 - **Rendering:** interactive panels and rich media vary by host. Check your
   client's support for the workflow you need.
 

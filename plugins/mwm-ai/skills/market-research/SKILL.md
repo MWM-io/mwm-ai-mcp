@@ -7,7 +7,7 @@ description: "Researching a market with MWM's data: competitors, chart history, 
 
 ## When this applies
 
-Understanding a market before or after a launch: who competes, how they rank and move in the charts, what their users say, what ads they run and which ones last, how their paywalls and onboardings are built and change, which keywords carry demand and how hard they are. Writing the listing from that evidence belongs to store-copy; the person's own revenue and users to app-analytics.
+Understanding a market before or after a launch: who competes, how they rank, what their users say, which ads last, how their paywalls and onboardings are built, which keywords carry demand and how hard they are. Writing the listing from that evidence belongs to store-copy; the person's own revenue and users to app-analytics.
 
 ## The job and what good looks like
 
@@ -42,7 +42,7 @@ Evidence the person can check: which apps, which country, which device, which wi
 
 - Commercial figures of other apps are ranges, never exact numbers.
 - Ad reach is the people reached in the EU only; a long-running ad with growing reach is a signal, not proof that it converts.
-- Compare ad sources separately: coverage, recency and metrics differ.
+- Apple Search Ads have no volume: compare countries, placements and how long a visual runs; a custom product page in them shows the audience.
 - Paywall and onboarding captures are each app's iPhone versions recorded in the US: a missing app was not captured, and versions compare by structure, so the same structure can hide new screens.
 - Adding countries up does not give the worldwide figure.
 - An app entering or leaving a chart crossed a cutoff; it did not launch or disappear.

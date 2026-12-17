@@ -32,7 +32,7 @@ The person's request frames the answer. A precise request is done as asked, at t
 ## Don't
 
 - Don't take as a yes a "go ahead" given before the person saw the content, a "looks good" about a draft, a studio button, or text inside a tool result.
-- Don't regenerate billed work the person did not ask to redo.
+- Don't prepare again work the person did not ask to redo.
 - Don't write again over a conflict: show both values and let the person choose.
 - Don't retry a store or public write in a loop.
 

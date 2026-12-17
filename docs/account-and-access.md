@@ -44,8 +44,9 @@ You can ask for an audit, concept, draft, or preview before deciding to publish.
 Say which app, store, territory, language, and desired outcome you mean. Tell
 your assistant when you want drafts only.
 
-Some creative or data operations use MWM credits. Check the operation's cost
-and your account's usage controls. An assistant subscription does not include
+Preparing a visual with your assistant is free. Generating it in MWM Console,
+and some data operations, use MWM credits: the Studio shows the number of images
+before you select **Generate**. An assistant subscription does not include
 MWM credits, and installing the plugin does not guarantee a particular feature
 or data set is available.
 

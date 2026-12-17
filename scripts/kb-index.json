@@ -1,5 +1,5 @@
 {
-  "kb_version": "2026-10-19+38b08e94",
+  "kb_version": "2026-12-17+0f3c9b82",
   "topics": [
     {
       "id": "app-store/accessibility-labels",
@@ -1914,13 +1914,7 @@
           "id": "mwm/assistant-budget#unit"
         },
         {
-          "id": "mwm/assistant-budget#daily-units"
-        },
-        {
-          "id": "mwm/assistant-budget#confirmation-beyond"
-        },
-        {
-          "id": "mwm/assistant-budget#confirmation-scope"
+          "id": "mwm/assistant-budget#person-generates"
         },
         {
           "id": "mwm/assistant-budget#monthly-observation"
@@ -1953,6 +1947,9 @@
         },
         {
           "id": "mwm/assistant-settings#not-chosen"
+        },
+        {
+          "id": "mwm/assistant-settings#publish-not-chosen"
         },
         {
           "id": "mwm/assistant-settings#assistant-only-lowers"
@@ -2164,6 +2161,9 @@
         },
         {
           "id": "mwm/roles-and-partners#assistant-connection"
+        },
+        {
+          "id": "mwm/roles-and-partners#personal-ai"
         }
       ]
     },
@@ -2227,6 +2227,9 @@
           "id": "mwm/store-connections#asc-key-role"
         },
         {
+          "id": "mwm/store-connections#asc-analytics-request-role"
+        },
+        {
           "id": "mwm/store-connections#asc-who-creates"
         },
         {
@@ -2234,6 +2237,12 @@
         },
         {
           "id": "mwm/store-connections#asc-check"
+        },
+        {
+          "id": "mwm/store-connections#asc-report-polling"
+        },
+        {
+          "id": "mwm/store-connections#asc-sales-availability"
         },
         {
           "id": "mwm/store-connections#several-apple-teams"
