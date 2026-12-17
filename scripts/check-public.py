@@ -77,8 +77,13 @@ def main():
     if (claude["plugins"][0]["name"] != manifest["name"]
             or codex["plugins"][0]["name"] != manifest["name"]
             or claude["plugins"][0]["source"] != "./plugins/mwm-ai"
-            or codex["plugins"][0]["source"] != {"source": "local", "path": "./plugins/mwm-ai"}):
+            or codex["plugins"][0]["source"] != {"source": "local", "path": "./plugins"}):
         raise ValueError("Marketplace plugin names or source paths differ")
+    # The whole plugins/ folder is installed by Codex. Keep other projects out.
+    for name in actual:
+        if (name.startswith("plugins/") and not name.startswith(("plugins/mwm-ai/", "plugins/assets/"))
+                and name not in ("plugins/.codex-plugin/plugin.json", "plugins/.mcp.codex.json")):
+            raise ValueError(f"Unexpected file in the Codex marketplace package: {name}")
     print(f"Public validation passed: {len(actual)} files, MWM AI {manifest['version']}, links, configs, skills, and inventory")
     print("Credential patterns are a packaging check, not a complete secret audit.")
 

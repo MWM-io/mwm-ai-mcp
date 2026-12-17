@@ -8,7 +8,7 @@
       "name": "mwm-ai",
       "source": {
         "source": "local",
-        "path": "./plugins/mwm-ai"
+        "path": "./plugins"
       },
       "policy": {
         "installation": "AVAILABLE",

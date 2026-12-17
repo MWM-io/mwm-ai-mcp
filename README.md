@@ -1,4 +1,4 @@
-<p align="center"><img src="plugins/mwm-ai/assets/mwm-ai-icon.png" width="96" height="96" alt="MWM AI" /></p>
+<p align="center"><img src="plugins/assets/mwm-ai-icon.png" width="96" height="96" alt="MWM AI" /></p>
 
 <h1 align="center">MWM AI for your AI assistant</h1>
 

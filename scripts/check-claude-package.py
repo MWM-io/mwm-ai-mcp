@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
-"""Check the Claude directory allowlists supplied in the MWM AI review.
-
-Validate the files Claude actually loads, not OpenAI's separately referenced
-configuration. Claude's CLI validation tolerates fields its directory rejects.
-"""
+"""Check MWM's Claude metadata and the files in the GitHub directory submission."""
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -25,6 +22,12 @@ PACKAGE_FIELDS = {
     "bugs", "license", "author", "contributors", "maintainers", "funding",
     "repository", "private", "type", "files", "engines", "$schema",
 }
+DIRECTORY_FILES = {
+    ".claude-plugin/plugin.json", ".claude-plugin/icon.png", ".mcp.json",
+    "README.md", "LICENSE", "package.json",
+}
+COMPONENT_FILE = re.compile(r"commands/[a-z0-9-]+\.md|skills/[a-z0-9-]+/(?:SKILL\.md|agents/openai\.yaml)")
+DIRECTORY_TEXT_LIMIT = 500 * 1024
 
 
 def object_only(value, label):
@@ -86,6 +89,7 @@ def validate_package_json(value, label):
 
 def validate(plugin):
     plugin = Path(plugin).resolve()
+    validate_files(plugin)
     manifest = read_object(plugin / ".claude-plugin/plugin.json")
     allowed_fields(manifest, MANIFEST_FIELDS, "Claude plugin.json")
     # Claude loads the default file even if mcpServers names another path.
@@ -104,13 +108,39 @@ def validate(plugin):
         validate_package_json(read_object(path), str(path.relative_to(plugin)))
 
 
+def validate_files(plugin):
+    """The directory inspects every file, including configs Claude never loads."""
+    total = 0
+    for path in sorted(plugin.rglob("*")):
+        relative = path.relative_to(plugin).as_posix()
+        if path.is_symlink():
+            raise ValueError(f"{relative}: symlinks are not allowed")
+        if path.is_dir():
+            continue
+        if relative not in DIRECTORY_FILES and not COMPONENT_FILE.fullmatch(relative):
+            raise ValueError(f"{relative}: unexpected file in MWM's Claude directory submission")
+        data = path.read_bytes()
+        if relative == ".claude-plugin/icon.png":
+            if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ValueError(f"{relative}: expected a PNG image")
+            continue
+        total += len(data)
+        if total > DIRECTORY_TEXT_LIMIT:
+            raise ValueError(f"{relative}: Claude directory text exceeds 500 KiB")
+        text = data.decode("utf-8")
+        if text.startswith("#!") or "\0" in text:
+            raise ValueError(f"{relative}: expected plain text")
+        if ".claude-plugin/icon.png" in text:
+            raise ValueError(f"{relative}: remove the reference to the bundled icon")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plugin", type=Path, nargs="?", default=Path(__file__).resolve().parents[1] / "plugins/mwm-ai")
     args = parser.parse_args()
     try:
         validate(args.plugin)
-        print("Claude directory allowlists passed: manifest, loaded MCP configs, and package.json files")
+        print("Claude directory checks passed: files, text size, manifest, and MCP configuration")
     except (ValueError, OSError) as error:
         print(f"Claude directory validation failed: {error}", file=sys.stderr)
         sys.exit(1)

@@ -1,6 +1,6 @@
 {
 	"name": "mwm-ai",
-	"version": "0.34.0",
+	"version": "0.34.1",
 	"description": "Tools for mobile app developers and publishers: research competitors and ASO keywords, prepare icons and store screenshots, prepare and update store listings, manage App Store events and custom product pages, analyze App Store reviews, and prepare Android releases and app landing pages.",
 	"author": {
 		"name": "MWM",
@@ -42,7 +42,7 @@
 		"data-safety",
 		"app-analytics"
 	],
-	"skills": "./skills/",
+	"skills": "./mwm-ai/skills/",
 	"mcpServers": "./.mcp.codex.json",
 	"interface": {
 		"displayName": "MWM AI",
@@ -126,7 +126,7 @@
 			"publication": {
 				"release_notes": "Version 0.34 has the assistant prepare visuals and the person make them: an icon, screenshot, header, event or Google Play tool keeps its brief in the app's Studio in MWM Console (Store Growth › Studio), generating and billing nothing, and the person makes it there with Generate. No tool returns a generated image, file or image link; once a visual is made, the assistant works from its Studio reference to retouch, translate or use it. Looping header videos are made in the Studio too. The skills and commands say what is ready to generate and where. The connection, sign-in and production MCP endpoint are unchanged."
 			},
-			"onboardingSkill": "./skills/setup/SKILL.md"
+			"onboardingSkill": "./mwm-ai/skills/setup/SKILL.md"
 		}
 	}
 }

@@ -1,9 +1,15 @@
 # MWM AI plugin
 
-The installable package for MWM's hosted MCP service. It includes thirteen
-workflow skills, three commands, icons, and MCP connection metadata.
-The production endpoint is `https://mcp.mwm.ai/mcp`; no local server or runtime
-is required.
+MWM AI helps mobile app teams research competitors, prepare store listings
+and visuals, review app performance, and manage releases. The plugin includes
+thirteen workflow skills, three Claude Code commands, and a connection to
+MWM's hosted MCP service. It requires no local server or runtime.
+
+When you use a tool, your assistant sends its inputs to
+`https://mcp.mwm.ai/mcp`. Depending on the task, these can include an app
+identifier, listing text, or a creative brief. The service returns results
+from MWM or your connected stores. A publishing request can change a listing
+or submit a release using the permissions of your connected account.
 
 For installation instructions, examples, and troubleshooting, see the
 [MWM AI repository](https://github.com/MWM-io/mwm-ai-mcp).
@@ -19,15 +25,10 @@ MWM authorization and store account connections are separate steps. Connect
 App Store Connect and Google Play in [MWM Console](https://console.mwm.ai)
 when you want to work on your own apps.
 
-## Contents
+## Skills
 
 | Path | Purpose |
 | --- | --- |
-| `.claude-plugin/plugin.json` | Native Claude plugin manifest |
-| `.claude-plugin/icon.png` | Claude directory icon |
-| `.codex-plugin/plugin.json` | Codex manifest and OpenAI interface metadata |
-| `.mcp.json` | Native Claude connection configuration, restricted to Claude's allowed fields |
-| `.mcp.codex.json` | Codex connection configuration, referenced only by the Codex manifest |
 | `skills/setup/` | Account connection, missing tools, and store setup |
 | `skills/working-with-mwm/` | Shared work, briefs, roles, and user intent |
 | `skills/store-copy/` | Store listing text and localization |
@@ -41,9 +42,6 @@ when you want to work on your own apps.
 | `skills/reviews/` | Ratings, review themes, and developer replies |
 | `skills/market-research/` | Competitors, keywords, charts, ads, and captured flows |
 | `skills/app-analytics/` | Revenue, users, retention, cohorts, and lifetime value |
-| `commands/` | Creative and store-copy command entry points |
-| `assets/` | MWM AI icon |
-| `LICENSE` | MIT license for the package |
 
 The skills hold workflow judgment. Current store facts come from tool results
 and MWM's publishing knowledge base with their sources and checked dates.
@@ -76,27 +74,14 @@ A direct MCP-only connection does not install these commands or skills.
 
 ## Distribution formats
 
-The Claude ZIP contains the native Claude manifest and the same `.mcp.json`
-that Claude loads from this repository. The desktop ZIP includes both native
-manifests and their separately referenced MCP configurations. Codex's
-`http_headers`, `tool_timeout_sec`, and `extensions.com.openai.auth` stay in
-`.mcp.codex.json`; Claude does not reference that file.
+Claude reads the plugin from `plugins/mwm-ai` in the repository. The Claude ZIP
+contains the same files, including the native manifest and `.mcp.json`.
+Codex uses a separate configuration in the parent folder and shares these
+skills. The desktop ZIP includes both configurations. The OpenAI submission
+ZIP uses portable manifests at its root.
 
-The OpenAI submission ZIP uses generated root `plugin.json` and portable
-`mcp.json` files. Its MCP declaration retains `extensions.com.openai.auth`,
-OAuth dynamic client registration, and the `mcp:access` and `offline_access`
-scopes. Portable `mcp.json` is generated from the Codex configuration at build
-time, so it is present at the required root path in the submission ZIP.
-
-Manifests share the plugin identity and version, while keeping host-specific
-metadata in the appropriate manifest. The desktop version header
-`X-MWM-Plugin-Version` identifies the installed package to the service; it
-is not a credential. No account token is included in the package.
-
-The package builder checks Claude's directory allowlists in addition to the
-shared endpoint and version. `scripts/check-claude-package.py` also rejects
-unsupported `package.json` fields and non-object JSON; this package does not
-need a `package.json` or an executable install step.
+The desktop clients send the plugin version in the `X-MWM-Plugin-Version`
+header. The package contains no account token.
 
 ## Access, usage, and support
 

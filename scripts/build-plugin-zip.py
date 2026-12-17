@@ -10,21 +10,14 @@ from pathlib import Path
 
 
 REPO = Path(__file__).resolve().parents[1]
-PLUGIN = REPO / "plugins/mwm-ai"
-FILES = (
-    ".codex-plugin/plugin.json",
-    ".mcp.codex.json",
-    ".claude-plugin/plugin.json",
-    ".claude-plugin/icon.png",
-    ".mcp.json",
-    "README.md",
-    "LICENSE",
-)
+# Codex can reference nested skills. Claude's directory scans its whole subtree.
+CODEX = REPO / "plugins"
+CLAUDE = CODEX / "mwm-ai"
+CLAUDE_FILES = (".claude-plugin/plugin.json", ".claude-plugin/icon.png", ".mcp.json")
 SHARED_MANIFEST_FIELDS = (
     "name", "version", "description", "author", "homepage", "repository",
     "license", "keywords", "skills",
 )
-DIRECTORIES = ("skills", "commands", "assets")
 # The one header a package may carry: the plugin version, non-secret, read by
 # the server for telemetry and the alias window. Each host has its own config:
 # `headers` is Claude Code's key, `http_headers` Codex's. Neither changes the URL, so the OAuth resource
@@ -32,13 +25,13 @@ DIRECTORIES = ("skills", "commands", "assets")
 VERSION_HEADER = "X-MWM-Plugin-Version"
 
 
-def read_json(relative):
-    return json.loads((PLUGIN / relative).read_text())
+def read_json(path):
+    return json.loads(path.read_text())
 
 
-def package_path(relative):
-    path = (PLUGIN / relative).resolve()
-    if not relative.startswith("./") or not path.is_relative_to(PLUGIN.resolve()):
+def package_path(root, relative):
+    path = (root / relative).resolve()
+    if not relative.startswith("./") or not path.is_relative_to(root):
         raise ValueError(f"Path must stay inside the plugin: {relative}")
     if not path.exists():
         raise ValueError(f"Missing packaged path: {relative}")
@@ -70,33 +63,37 @@ def lint_skills():
 
 def validate():
     lint_skills()
-    manifest = read_json(FILES[0])
-    claude = read_json(".claude-plugin/plugin.json")
+    manifest = read_json(CODEX / ".codex-plugin/plugin.json")
+    claude = read_json(CLAUDE / ".claude-plugin/plugin.json")
     spec = importlib.util.spec_from_file_location("check_claude", REPO / "scripts/check-claude-package.py")
     checker = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(checker)
-    checker.validate(PLUGIN)
+    checker.validate(CLAUDE)
+    # Both ZIP formats for OpenAI put the shared skills at the archive root.
+    skills = package_path(CODEX, manifest["skills"])
+    if skills != package_path(CLAUDE, claude["skills"]) or skills != CLAUDE / "skills":
+        raise ValueError("Both marketplaces must use the same skills folder")
+    extension = manifest["extensions"]["com.openai"]
+    setup = package_path(CODEX, extension["onboardingSkill"])
+    if not setup.is_file() or setup.name != "SKILL.md" or not setup.is_relative_to(skills):
+        raise ValueError("Onboarding must point to a packaged SKILL.md")
+    manifest["skills"] = "./skills/"
+    extension["onboardingSkill"] = "./" + setup.relative_to(CLAUDE).as_posix()
     for field in SHARED_MANIFEST_FIELDS:
         if manifest.get(field) != claude.get(field):
             raise ValueError(f"Codex and Claude manifests differ on {field}")
-    if (PLUGIN / "LICENSE").read_bytes() != (REPO / "LICENSE").read_bytes():
+    if (CLAUDE / "LICENSE").read_bytes() != (REPO / "LICENSE").read_bytes():
         raise ValueError("Package and repository licenses differ")
-    for host in (manifest, claude):
-        for field in ("skills", "mcpServers"):
-            package_path(host[field])
     if manifest["mcpServers"] != "./.mcp.codex.json" or claude["mcpServers"] != "./.mcp.json":
         raise ValueError("Claude and Codex must reference their separate MCP configurations")
     interface = manifest["interface"]
     for field in ("composerIcon", "logo"):
-        package_path(interface[field])
+        package_path(CODEX, interface[field])
     for relative in interface.get("screenshots", []):
-        package_path(relative)
-    setup = package_path(manifest["extensions"]["com.openai"]["onboardingSkill"])
-    if not setup.is_file() or setup.name != "SKILL.md":
-        raise ValueError("Onboarding must point to a packaged SKILL.md")
+        package_path(CODEX, relative)
 
-    desktop = read_json(".mcp.codex.json")["mcpServers"]
-    native = read_json(".mcp.json")["mcpServers"]
+    desktop = read_json(CODEX / ".mcp.codex.json")["mcpServers"]
+    native = read_json(CLAUDE / ".mcp.json")["mcpServers"]
     if desktop.keys() != native.keys():
         raise ValueError("Claude and Codex MCP servers differ")
     for name, server in desktop.items():
@@ -123,7 +120,7 @@ def validate():
 
 def submission_mcp():
     """Generate the portable root file without exposing it to Claude's loader."""
-    desktop = read_json(".mcp.codex.json")["mcpServers"]
+    desktop = read_json(CODEX / ".mcp.codex.json")["mcpServers"]
     return {
         "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
         "mcpServers": {
@@ -151,22 +148,23 @@ def submission_manifest(manifest):
 
 
 def package_payload(manifest, package_format):
-    if package_format == "desktop":
-        paths = [PLUGIN / relative for relative in FILES]
-    elif package_format == "claude":
-        paths = [PLUGIN / relative for relative in FILES
-                 if not relative.startswith(".codex-plugin/") and relative != ".mcp.codex.json"]
-    else:
-        paths = [PLUGIN / "README.md", PLUGIN / "LICENSE"]
-    for directory in DIRECTORIES:
-        paths.extend(
-            path for path in (PLUGIN / directory).rglob("*")
+    payload = {name: (CLAUDE / name).read_bytes() for name in ("README.md", "LICENSE")}
+    if package_format != "submission":
+        payload.update({name: (CLAUDE / name).read_bytes() for name in CLAUDE_FILES})
+    for root, directory in ((CLAUDE, "skills"), (CLAUDE, "commands"), (CODEX, "assets")):
+        if package_format == "claude" and root == CODEX:
+            continue
+        payload.update({
+            path.relative_to(root).as_posix(): path.read_bytes()
+            for path in (root / directory).rglob("*")
             if path.is_file() and path.name != ".DS_Store"
             and not path.name.startswith("._") and path.suffix != ".zip"
             and "__pycache__" not in path.parts
-        )
-    payload = {path.relative_to(PLUGIN).as_posix(): path.read_bytes() for path in paths}
-    if package_format == "submission":
+        })
+    if package_format == "desktop":
+        payload[".codex-plugin/plugin.json"] = (json.dumps(manifest, indent="\t", ensure_ascii=False) + "\n").encode()
+        payload[".mcp.codex.json"] = (CODEX / ".mcp.codex.json").read_bytes()
+    elif package_format == "submission":
         payload["plugin.json"] = (json.dumps(submission_manifest(manifest), indent=2, ensure_ascii=False) + "\n").encode()
         payload["mcp.json"] = (json.dumps(submission_mcp(), indent=2) + "\n").encode()
     declared_setup = manifest["extensions"]["com.openai"]["onboardingSkill"].removeprefix("./")
@@ -188,7 +186,7 @@ def main():
     suffix = f"-{args.format}" if args.format != "desktop" else ""
     output = args.output or REPO / f"dist/mwm-ai-plugin{suffix}-{version}.zip"
     payload = package_payload(manifest, args.format)
-    if output.resolve().is_relative_to(PLUGIN.resolve()):
+    if output.resolve().is_relative_to(CODEX):
         raise ValueError("ZIP destination must stay outside the plugin source directory")
     output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:

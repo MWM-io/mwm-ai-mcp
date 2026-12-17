@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.34.1 — 2026-12-17
+
+- Keep the Claude plugin at `plugins/mwm-ai` and move the Codex manifest, MCP
+  configuration, and artwork to the parent folder. Both marketplaces still
+  install `mwm-ai@mwm` and use the same thirteen skills.
+- Remove the inline icon path from the plugin README. Check the files in the
+  Claude submission folder and keep the existing ZIP layouts for OpenAI.
+
 ## 0.34.0 — 2026-12-17
 
 - The assistant prepares visuals and you make them: icon, screenshot, App Store
